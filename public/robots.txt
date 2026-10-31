@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://shady-portfolio.lovable.app/sitemap.xml
+Sitemap: https://shady-algammal.tech/sitemap.xml
