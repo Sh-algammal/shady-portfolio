@@ -1,0 +1,5 @@
+- [ ] Restyle the portfolio as a green network-operations/cybersecurity site while preserving all content.
+- [ ] Reorder sections and emphasize networking/security throughout.
+- [ ] Add a honeypot and prepare contact email delivery while preserving database backups.
+- [ ] Configure the sender domain and verify email delivery after the user completes setup.
+- [ ] Check desktop/mobile rendering, accessibility, build diagnostics, and commit the changes.
