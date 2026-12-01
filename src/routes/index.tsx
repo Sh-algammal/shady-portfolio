@@ -7,29 +7,33 @@ import { Work } from "@/components/portfolio/Work";
 import { Experience } from "@/components/portfolio/Experience";
 import { Certifications } from "@/components/portfolio/Certifications";
 import { Contact } from "@/components/portfolio/Contact";
+import { GlitchIntro } from "@/components/portfolio/GlitchIntro";
+import { MatrixRain } from "@/components/portfolio/MatrixRain";
+import { OperationsBar } from "@/components/portfolio/OperationsBar";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Shady Algammal — Backend Engineer & CS Student" },
+      { title: "Backend, Network & Cybersecurity | CS Student" },
       {
         name: "description",
         content:
-          "Backend-focused Computer Science student building reliable APIs and scalable systems with Laravel, PHP, MySQL — with depth in cybersecurity foundations and AI integration.",
+          "Shady Algammal is a Computer Science student at Tanta University focused on networking, cybersecurity, and secure backend systems with Laravel, PHP, and MySQL.",
       },
-      { property: "og:title", content: "Shady Algammal — Backend Engineer" },
+      { property: "og:title", content: "Backend, Network & Cybersecurity | Shady Algammal" },
       {
         property: "og:description",
         content:
-          "Laravel · PHP · REST APIs · MySQL. Featured projects, certifications and contact for Shady Ashraf Algammal.",
+          "Networking and cybersecurity first, backed by real Laravel APIs, MySQL projects, certifications, and a focus on secure systems.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://shady-algammal.tech/" },
-      { name: "twitter:title", content: "Shady Algammal — Backend Engineer" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Backend, Network & Cybersecurity | Shady Algammal" },
       {
         name: "twitter:description",
         content:
-          "Laravel · PHP · REST APIs · MySQL. Featured projects, certifications and contact for Shady Ashraf Algammal.",
+          "Networking and cybersecurity first, backed by real Laravel APIs, MySQL projects, and verified certifications.",
       },
       { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/9942be35-ad5b-4402-8b5b-658483d35641" },
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/9942be35-ad5b-4402-8b5b-658483d35641" },
@@ -41,15 +45,23 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <main className="relative min-h-screen overflow-x-clip">
-      <Nav />
-      <Hero />
-      <About />
-      <Skills />
-      <Work />
-      <Experience />
-      <Certifications />
-      <Contact />
+    <main className="portfolio-shell relative isolate min-h-screen overflow-x-clip">
+      <div className="pointer-events-none fixed inset-0 z-0" aria-hidden="true">
+        <MatrixRain />
+        <div className="scanline-overlay" />
+      </div>
+      <div className="relative z-10">
+        <OperationsBar />
+        <Nav />
+        <Hero />
+        <About />
+        <Skills />
+        <Certifications />
+        <Work />
+        <Experience />
+        <Contact />
+      </div>
+      <GlitchIntro />
     </main>
   );
 }

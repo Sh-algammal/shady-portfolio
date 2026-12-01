@@ -1,7 +1,16 @@
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowDown, ArrowUpRight, Download, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import portrait from "@/assets/portrait.jpg";
 import { profile } from "./data";
+import { OsiStack } from "./OsiStack";
+
+const bootMessages = [
+  "[ OK ] loading profile",
+  "[ OK ] mounting skills ... networking, security, backend",
+  "[ OK ] checking firewall ... all ports closed",
+  "[ .. ] awaiting connection ... say hello below",
+];
 
 const line = {
   hidden: { opacity: 0, y: 24 },
@@ -14,85 +23,106 @@ const line = {
 
 export function Hero() {
   const reduceMotion = useReducedMotion();
+  const [visibleBootLines, setVisibleBootLines] = useState(0);
+
+  useEffect(() => {
+    if (reduceMotion) {
+      setVisibleBootLines(bootMessages.length);
+      return;
+    }
+    const timers = bootMessages.map((_, index) =>
+      window.setTimeout(() => setVisibleBootLines(index + 1), 260 + index * 260),
+    );
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+  }, [reduceMotion]);
 
   return (
-    <section id="top" className="relative overflow-hidden pt-32 pb-20 md:pt-40 md:pb-28">
-      <div className="absolute inset-0 -z-10 grid-bg" />
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-5 md:grid-cols-12">
-        {/* Copy */}
-        <div className="md:col-span-7">
+    <section id="top" className="relative scroll-mt-24 overflow-hidden pb-12 pt-28 sm:pt-32 md:pb-16">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-9 px-4 sm:px-5 md:grid-cols-12 md:gap-8">
+        <div className="min-w-0 md:col-span-7">
           <motion.div
             variants={line}
             custom={0}
             initial="hidden"
             animate="show"
-            className="inline-flex items-center gap-2 rounded-full glass px-3 py-1 text-xs text-muted-foreground"
+            className="inline-flex items-center gap-2 border border-primary/40 bg-primary/10 px-2.5 py-1 font-mono text-[10px] uppercase text-primary"
           >
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary" />
-            </span>
-            Available for backend internships & freelance
+            <span className="h-1.5 w-1.5 animate-pulse bg-accent" />
+            SYSTEM ONLINE // OPEN TO NETWORK &amp; SECURITY ROLES
           </motion.div>
 
-          <h1 className="mt-6 font-display text-5xl font-semibold leading-[1.04] tracking-tight md:text-7xl">
-            <motion.span variants={line} custom={1} initial="hidden" animate="show" className="block text-gradient">
-              Building systems.
+          <div className="terminal-frame mt-4 max-w-xl border border-hairline bg-card/80 px-3 py-2.5 font-mono text-[10px] leading-relaxed text-primary/90 sm:text-xs">
+            {bootMessages.map((message, index) => (
+              <p key={message} className={index < visibleBootLines ? "boot-line is-visible" : "boot-line"}>
+                {message}
+              </p>
+            ))}
+          </div>
+
+          <h1 className="mt-5 font-mono text-4xl font-semibold leading-[1.05] text-foreground sm:text-5xl lg:text-6xl">
+            <motion.span variants={line} custom={1} initial="hidden" animate="show" className="block glitch-heading">
+              NETWORK.
             </motion.span>
-            <motion.span variants={line} custom={2} initial="hidden" animate="show" className="block">
-              Securing <span className="text-accent-gradient italic">what matters.</span>
+            <motion.span variants={line} custom={2} initial="hidden" animate="show" className="block text-primary">
+              DEFEND.
+            </motion.span>
+            <motion.span variants={line} custom={3} initial="hidden" animate="show" className="block text-accent">
+              BUILD.
             </motion.span>
           </h1>
 
           <motion.p
             variants={line}
-            custom={3}
-            initial="hidden"
-            animate="show"
-            className="mt-6 max-w-xl text-base text-muted-foreground md:text-lg"
-          >
-            I'm <span className="text-foreground">Shady</span>, a Computer Science student at
-            Tanta University focused on backend engineering, API development, and
-            cybersecurity. I enjoy turning complex problems into practical,
-            well-structured solutions.
-          </motion.p>
-
-          <motion.div
-            variants={line}
             custom={4}
             initial="hidden"
             animate="show"
-            className="mt-8 flex flex-wrap items-center gap-3"
+            className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base"
+          >
+            I'm <span className="text-foreground">Shady</span>, a Computer Science student at
+            Tanta University focused on networking, cybersecurity, and backend engineering. I build
+            reliable Laravel/PHP APIs and systems, and I'm developing toward red teaming.
+          </motion.p>
+
+          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[10px] text-muted-foreground">
+            <span className="text-accent">$ whoami &gt; backend dev + future red teamer<span className="terminal-cursor">_</span></span>
+          </div>
+
+          <motion.div
+            variants={line}
+            custom={5}
+            initial="hidden"
+            animate="show"
+            className="mt-5 flex flex-wrap items-center gap-2.5"
           >
             <a
               href="#work"
-              className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-elegant)] transition-transform hover:-translate-y-0.5"
+              className="group inline-flex items-center gap-2 border border-primary bg-primary px-4 py-2.5 font-mono text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/85"
             >
-              Explore My Work
+              Explore my work
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
             <a
               href={profile.cv}
               download
-              className="inline-flex items-center gap-2 rounded-full glass px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
+              className="inline-flex items-center gap-2 border border-hairline bg-card px-4 py-2.5 font-mono text-xs font-semibold text-foreground transition-colors hover:border-primary/50 hover:text-primary"
             >
-              <Download className="h-4 w-4" /> Download CV
+              <Download className="h-4 w-4" /> CV
             </a>
             <div className="flex items-center gap-1">
               {[
                 { icon: Github, href: profile.github, label: "GitHub" },
                 { icon: Linkedin, href: profile.linkedin, label: "LinkedIn" },
                 { icon: Mail, href: `mailto:${profile.email}`, label: "Email" },
-              ].map((s) => (
+              ].map((social) => (
                 <a
-                  key={s.label}
-                  href={s.href}
-                  target={s.href.startsWith("http") ? "_blank" : undefined}
+                  key={social.label}
+                  href={social.href}
+                  target={social.href.startsWith("http") ? "_blank" : undefined}
                   rel="noreferrer"
-                  aria-label={s.label}
-                  className="grid h-10 w-10 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                  aria-label={social.label}
+                  className="grid h-9 w-9 place-items-center border border-hairline text-muted-foreground transition-colors hover:border-primary/50 hover:bg-primary/10 hover:text-primary"
                 >
-                  <s.icon className="h-4 w-4" />
+                  <social.icon className="h-4 w-4" />
                 </a>
               ))}
             </div>
@@ -102,83 +132,53 @@ export function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.7 }}
-            className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-muted-foreground"
+            className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] text-muted-foreground"
           >
             <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5" /> {profile.location}
+              <MapPin className="h-3.5 w-3.5 text-primary" /> {profile.location}
             </span>
-            <span className="hairline h-3 border-l" />
-            <span className="font-mono">B.Sc. CS · 2023 – 2027</span>
-            <span className="hairline hidden h-3 border-l sm:inline-block" />
-            <span className="hidden font-mono sm:inline">GPA 3.1 / 4.0</span>
+            <span>B.Sc. CS · 2023 – 2027</span>
+            <span>GPA 3.1 / 4.0</span>
           </motion.div>
         </div>
 
-        {/* Portrait */}
         <motion.div
-          initial={reduceMotion ? { opacity: 0 } : { opacity: 0, clipPath: "inset(8% 8% 8% 8% round 1.5rem)", scale: 0.98 }}
-          animate={reduceMotion ? { opacity: 1 } : { opacity: 1, clipPath: "inset(0% 0% 0% 0% round 1.5rem)", scale: 1 }}
+          initial={reduceMotion ? { opacity: 0 } : { opacity: 0, clipPath: "inset(8% 8% 8% 8%)", scale: 0.98 }}
+          animate={reduceMotion ? { opacity: 1 } : { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", scale: 1 }}
           transition={{ duration: 0.9, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="relative md:col-span-5"
+          className="relative min-w-0 md:col-span-5"
         >
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-sm">
-            <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-primary/40 via-primary/10 to-transparent blur-2xl" />
-            <div className="relative h-full w-full overflow-hidden rounded-[1.5rem] border border-hairline shadow-[var(--shadow-card)]">
+          <div className="grid grid-cols-[0.95fr_1.05fr] items-center gap-2.5 sm:gap-3">
+            <div className="corner-frame relative aspect-[4/5] min-w-0 overflow-hidden border border-primary/50 bg-card">
               <img
                 src={portrait}
-                alt={`${profile.fullName} — Backend Developer`}
-                className="h-full w-full object-cover"
+                alt={`${profile.fullName} — Computer Science student focused on networks and cybersecurity`}
+                className="h-full w-full object-cover grayscale contrast-110"
                 loading="eager"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/80 via-background/0 to-background/20" />
-              <div className="absolute inset-x-0 bottom-0 p-5">
-                <div className="glass flex items-center justify-between rounded-xl px-3 py-2 text-xs">
-                  <div>
-                    <p className="font-semibold">{profile.name}</p>
-                    <p className="text-muted-foreground">{profile.role}</p>
-                  </div>
-                  <span className="rounded-full bg-primary/20 px-2 py-0.5 text-[10px] font-semibold text-primary">
-                    OPEN TO WORK
-                  </span>
+              <div className="portrait-tint pointer-events-none absolute inset-0" />
+              <div className="absolute inset-x-0 bottom-0 border-t border-primary/50 bg-background/90 p-2 font-mono text-[9px] sm:p-2.5 sm:text-[10px]">
+                <p className="font-semibold text-primary">{profile.name}</p>
+                <p className="mt-0.5 text-muted-foreground">CS STUDENT // TANTA-EG</p>
+                <div className="mt-1 flex items-center gap-1 text-accent">
+                  <span className="h-1 w-1 animate-pulse bg-accent" /> OPEN TO WORK
                 </div>
               </div>
             </div>
-
-            {/* floating stat chips */}
-            <motion.div
-              animate={reduceMotion ? undefined : { y: [0, -8, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -left-6 top-10 hidden md:block"
-            >
-              <div className="glass rounded-xl px-3 py-2 text-xs">
-                <p className="font-mono text-muted-foreground">stack</p>
-                <p className="font-semibold">Laravel · MySQL</p>
-              </div>
-            </motion.div>
-            <motion.div
-              animate={reduceMotion ? undefined : { y: [0, 8, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -right-4 bottom-24 hidden md:block"
-            >
-              <div className="glass rounded-xl px-3 py-2 text-xs">
-                <p className="font-mono text-muted-foreground">focus</p>
-                <p className="font-semibold">APIs · Security</p>
-              </div>
-            </motion.div>
+            <OsiStack />
           </div>
         </motion.div>
       </div>
 
-      {/* scroll indicator */}
       <motion.a
         href="#about"
         aria-label="Scroll to About section"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.2, duration: 0.8 }}
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-muted-foreground transition-colors hover:text-foreground md:flex"
+        className="absolute bottom-3 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 font-mono text-muted-foreground transition-colors hover:text-primary md:flex"
       >
-        <span className="font-mono text-[10px] uppercase tracking-[0.25em]">Scroll</span>
+        <span className="font-mono text-[9px] uppercase">Scroll to /about</span>
         <motion.span
           animate={reduceMotion ? undefined : { y: [0, 5, 0] }}
           transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
