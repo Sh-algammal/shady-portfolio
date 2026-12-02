@@ -302,3 +302,4 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+by *sh@algammal*
