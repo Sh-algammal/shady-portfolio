@@ -8,9 +8,7 @@ export function About() {
       id="about"
       eyebrow="About"
       title={
-        <>
-          Engineer-minded student with a<br /> bias for shipping.
-        </>
+        <>Security-minded student building toward red teaming.</>
       }
     >
       <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
@@ -29,7 +27,7 @@ export function About() {
             {about.approach}
           </p>
 
-          <div className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline">
+          <div className="mt-8 grid grid-cols-1 gap-px overflow-hidden border border-hairline bg-hairline sm:grid-cols-2">
             {about.facts.map((f) => (
               <div key={f.k} className="bg-card p-5">
                 <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
@@ -50,9 +48,8 @@ export function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="group relative overflow-hidden rounded-2xl border border-hairline bg-card p-6 shadow-[var(--shadow-card)] transition-transform hover:-translate-y-1"
+              className="group relative overflow-hidden border border-hairline bg-card p-5 transition-colors hover:border-primary/50 sm:p-6"
             >
-              <div className="absolute right-0 top-0 h-24 w-24 rounded-full bg-primary/10 blur-3xl transition-opacity group-hover:opacity-80" />
               <div className="relative">
                 <span className="font-mono text-xs text-primary">0{i + 1}</span>
                 <h3 className="mt-3 text-lg font-semibold">{p.title}</h3>

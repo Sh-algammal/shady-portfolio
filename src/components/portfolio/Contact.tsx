@@ -6,39 +6,36 @@ import { ContactForm } from "./ContactForm";
 export function Contact() {
   return (
     <section id="contact" className="relative scroll-mt-24 py-24 md:py-32">
-      <div className="mx-auto max-w-6xl px-5">
+      <div className="mx-auto max-w-6xl px-4 sm:px-5">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="relative overflow-hidden rounded-3xl border border-hairline bg-card p-10 shadow-[var(--shadow-card)] md:p-16"
+          className="corner-frame relative overflow-hidden border border-primary/30 bg-card p-5 sm:p-8 md:p-12"
         >
-          <div className="absolute inset-0 -z-10 grid-bg opacity-50" />
-          <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-primary/30 blur-[120px]" />
-
-          <div className="mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-primary">
-            <span className="h-px w-6 bg-primary" /> Contact
+          <div className="mb-3 font-mono text-[10px] uppercase text-primary sm:text-xs">
+            root@shady:~# cd /contact
           </div>
-          <h2 className="max-w-3xl font-display text-4xl font-semibold tracking-tight text-gradient md:text-6xl">
-            Have a problem <span className="text-accent-gradient italic">worth solving?</span>
+          <h2 className="max-w-3xl font-mono text-2xl font-semibold leading-tight text-foreground sm:text-3xl md:text-4xl">
+            Let&apos;s talk <span className="text-primary">security &amp; networks.</span>
           </h2>
           <p className="mt-5 max-w-xl text-muted-foreground">
-            Open to backend internships, collaborative engineering projects, and technical
-            conversations. Reach out — I respond fast.
+            Open to network and security internships, hands-on labs, and CTF teams. I also welcome
+            conversations about backend engineering and collaborative projects.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-3">
             <a
               href={`mailto:${profile.email}`}
-              className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-elegant)] transition-transform hover:-translate-y-0.5"
+              className="group inline-flex max-w-full items-center gap-2 border border-primary bg-primary px-3 py-3 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/85 sm:px-4 sm:text-sm"
             >
               <Mail className="h-4 w-4" /> {profile.email}
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
             <a
               href={`tel:${profile.phone.replace(/\s/g, "")}`}
-              className="inline-flex items-center gap-2 rounded-full glass px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
+              className="inline-flex max-w-full items-center gap-2 border border-hairline bg-background px-3 py-3 text-xs font-semibold text-foreground transition-colors hover:border-primary/50 hover:text-primary sm:px-4 sm:text-sm"
             >
               <Phone className="h-4 w-4" /> {profile.phone}
             </a>
@@ -46,7 +43,7 @@ export function Contact() {
 
           <ContactForm />
 
-          <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline sm:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-px overflow-hidden border border-hairline bg-hairline sm:grid-cols-3">
             {[
               { icon: Github, label: "GitHub", value: "@Sh-algammal", href: profile.github },
               { icon: Linkedin, label: "LinkedIn", value: "shady-algammal", href: profile.linkedin },
@@ -64,13 +61,13 @@ export function Contact() {
                   href={s.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex items-center gap-4 bg-card p-5 transition-colors hover:bg-secondary/40"
+                  className="group flex min-w-0 items-center gap-3 bg-card p-4 transition-colors hover:bg-primary/5 sm:p-5"
                 >
-                  <div className="grid h-10 w-10 place-items-center rounded-xl bg-secondary/60 text-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                  <div className="grid h-10 w-10 shrink-0 place-items-center border border-hairline bg-secondary/60 text-foreground transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
                     <Icon className="h-4 w-4" />
                   </div>
                   <div className="min-w-0">
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                    <p className="font-mono text-[10px] uppercase text-muted-foreground">
                       {s.label}
                     </p>
                     <p className="truncate text-sm font-semibold">{s.value}</p>
@@ -82,9 +79,9 @@ export function Contact() {
           </div>
         </motion.div>
 
-        <footer className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-hairline pt-8 text-xs text-muted-foreground sm:flex-row">
+        <footer className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-hairline pt-6 font-mono text-[10px] text-muted-foreground sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Shady Algammal. Crafted with care.</p>
-          <p className="font-mono">Tanta · Egypt — built with Laravel-grade discipline.</p>
+          <p>Tanta · Egypt — security minded, backend driven.</p>
         </footer>
       </div>
     </section>

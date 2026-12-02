@@ -10,16 +10,14 @@ function Card({ p, index }: { p: Project; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.55, delay: (index % 3) * 0.06 }}
-      className={`group relative flex flex-col overflow-hidden rounded-2xl border border-hairline bg-card p-7 shadow-[var(--shadow-card)] transition-all hover:-translate-y-1 hover:border-primary/40 ${
+      className={`group relative flex flex-col overflow-hidden border border-hairline bg-card p-5 transition-colors hover:border-primary/50 sm:p-6 ${
         p.highlight ? "lg:col-span-2" : ""
       }`}
     >
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/[0.06] via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
-
       <div className="relative flex items-start justify-between gap-4">
         <div>
           <span className="inline-flex items-center gap-2">
-            <span className="inline-block rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-primary">
+            <span className="inline-block border border-primary/30 bg-primary/10 px-2 py-1 font-mono text-[9px] uppercase text-primary">
               {p.tag}
             </span>
             {p.context && (
@@ -57,7 +55,7 @@ function Card({ p, index }: { p: Project; index: number }) {
         {p.stack.map((s) => (
           <span
             key={s}
-            className="rounded-md border border-hairline bg-secondary/40 px-2 py-1 font-mono text-[11px] text-muted-foreground"
+            className="border border-hairline bg-secondary/40 px-2 py-1 font-mono text-[10px] text-muted-foreground"
           >
             {s}
           </span>
@@ -70,7 +68,7 @@ function Card({ p, index }: { p: Project; index: number }) {
             href={p.github}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full border border-hairline px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-secondary"
+            className="inline-flex items-center gap-1.5 border border-hairline px-3 py-1.5 font-mono text-[10px] font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary"
           >
             <Github className="h-3.5 w-3.5" /> Code
           </a>
@@ -80,7 +78,7 @@ function Card({ p, index }: { p: Project; index: number }) {
             href={p.live}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
+            className="inline-flex items-center gap-1.5 border border-primary bg-primary px-3 py-1.5 font-mono text-[10px] font-semibold text-primary-foreground transition-colors hover:bg-primary/85"
           >
             <Globe className="h-3.5 w-3.5" /> Live API
             <ArrowUpRight className="h-3 w-3" />
@@ -95,9 +93,9 @@ export function Work() {
   return (
     <Section
       id="work"
-      eyebrow="Selected Work"
-      title="Backend systems, APIs & data."
-      description="A selection of projects across Laravel, MySQL and AI tooling — focused on real engineering decisions, not demos."
+      eyebrow="Security-minded Builds"
+      title="Security-minded builds."
+      description="Projects across secure APIs, relational data, and AI tooling — focused on real engineering decisions, not demos."
     >
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {projects.map((p, i) => (

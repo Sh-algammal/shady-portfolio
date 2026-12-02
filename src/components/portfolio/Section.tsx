@@ -15,19 +15,20 @@ export function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className="relative scroll-mt-24 py-24 md:py-32">
+    <section id={id} className="relative scroll-mt-24 border-t border-hairline py-16 sm:py-20 md:py-24">
       <div className="mx-auto max-w-6xl px-5">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
-          className="mb-14 max-w-2xl"
+          className="mb-10 max-w-3xl"
         >
-          <div className="mb-4 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-primary">
-            <span className="h-px w-6 bg-primary" /> {eyebrow}
+          <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase text-primary sm:text-xs">
+            <span>root@shady:~# cd /{id === "expertise" ? "skills" : id}</span>
+            <span className="text-muted-foreground">// {eyebrow}</span>
           </div>
-          <h2 className="font-display text-3xl font-semibold tracking-tight text-gradient md:text-5xl">
+          <h2 className="font-mono text-2xl font-semibold leading-tight text-foreground sm:text-3xl md:text-4xl">
             {title}
           </h2>
           {description && (

@@ -8,10 +8,10 @@ export function Certifications() {
     <Section
       id="certifications"
       eyebrow="Certifications"
-      title="Verified credentials."
-      description="A growing record of formal training across PHP, full-stack development, and cybersecurity foundations."
+      title="Security credentials, verified."
+      description="Cybersecurity training first, followed by PHP and web-development credentials."
     >
-      <div className="overflow-hidden rounded-2xl border border-hairline bg-card">
+      <div className="overflow-hidden border border-hairline bg-card">
         {certifications.map((c, i) => (
           <motion.a
             key={c.title}
@@ -22,10 +22,10 @@ export function Certifications() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: i * 0.04 }}
-            className="group flex items-center justify-between gap-4 border-b border-hairline px-6 py-5 transition-colors last:border-b-0 hover:bg-secondary/40"
+            className="group flex items-center justify-between gap-4 border-b border-hairline px-4 py-4 transition-colors last:border-b-0 hover:bg-primary/5 sm:px-6 sm:py-5"
           >
             <div className="flex items-center gap-4">
-              <div className="grid h-9 w-9 place-items-center rounded-lg bg-primary/10 text-primary ring-1 ring-primary/20">
+              <div className="grid h-9 w-9 place-items-center border border-primary/30 bg-primary/10 text-primary">
                 <BadgeCheck className="h-4 w-4" />
               </div>
               <div>

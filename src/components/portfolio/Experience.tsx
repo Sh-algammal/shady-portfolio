@@ -6,11 +6,11 @@ export function Experience() {
   return (
     <Section
       id="experience"
-      eyebrow="Experience & Education"
-      title="Learning by building, in public."
+      eyebrow="Training & Experience"
+      title="Learning by building, with security in focus."
       description="No fabricated job titles — just an honest record of study, shipped projects, and formal training."
     >
-      <ol className="relative ml-3 space-y-10 border-l border-hairline pl-8 md:ml-6">
+      <ol className="relative ml-2 space-y-8 border-l border-hairline pl-7 sm:ml-3 sm:space-y-10 sm:pl-8 md:ml-6">
         {timeline.map((t, i) => (
           <motion.li
             key={t.title}
@@ -21,14 +21,14 @@ export function Experience() {
             className="relative"
           >
             <span
-              className={`absolute -left-[41px] top-1 grid h-5 w-5 place-items-center rounded-full border md:-left-[43px] ${
+              className={`absolute -left-[37px] top-1 grid h-4 w-4 place-items-center border md:-left-[43px] ${
                 t.current
                   ? "border-primary bg-primary/20"
                   : "border-hairline bg-card"
               }`}
             >
               <span
-                className={`h-1.5 w-1.5 rounded-full ${
+                  className={`h-1.5 w-1.5 ${
                   t.current ? "bg-primary" : "bg-muted-foreground"
                 }`}
               />

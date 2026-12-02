@@ -1,7 +1,7 @@
 export const profile = {
   name: "Shady Algammal",
   fullName: "Shady Ashraf Mostafa Algammal",
-  role: "Backend Developer",
+  role: "Network · Security · Backend",
   tagline: "Building reliable APIs, scalable databases, and backend systems with Laravel, PHP & MySQL.",
   location: "Tanta, Egypt",
   email: "shadyalgmmal@gmail.com",
@@ -14,21 +14,21 @@ export const profile = {
 
 export const about = {
   intro:
-    "Computer Science student at Tanta University with a backend-focused engineering direction. I design relational databases, build RESTful APIs with Laravel, and integrate AI-powered services into production-style systems.",
+    "Computer Science student at Tanta University focused on networking and cybersecurity, building toward red teaming. I design relational databases, build RESTful APIs with Laravel, and integrate AI-powered services into production-style systems.",
   approach:
     "I learn by building: pick a real problem, model the data properly, ship a working API, then harden it. I care about clean structure, honest documentation, and systems that other people can maintain.",
   pillars: [
     {
+      title: "Security & Networking",
+      body: "Cybersecurity foundations, networking fundamentals, and security training from Google, Cisco, and IBM. Studying CCNA and building toward red teaming, with a focus on access control, HTTP/HTTPS, and secure backend design.",
+    },
+    {
       title: "Backend Engineering",
-      body: "Laravel, PHP and clean MVC architecture. I focus on maintainable code, Eloquent relationships, and well-modeled domains.",
+      body: "Laravel, PHP, clean MVC architecture, and RESTful API design. I focus on maintainable code, Eloquent relationships, role-based authentication with Sanctum, bulk import pipelines, and well-modeled domains.",
     },
     {
-      title: "APIs & Data",
-      body: "RESTful API design with role-based authentication (Sanctum), bulk import pipelines, and normalized MySQL schemas.",
-    },
-    {
-      title: "Security & AI",
-      body: "Foundations in cybersecurity (Google, Cisco, IBM) plus practical work integrating LLMs and Hugging Face inference into Python systems.",
+      title: "AI & Systems",
+      body: "Practical work integrating LLMs and Hugging Face inference into Python systems, including configurable model routing, asynchronous response handling, and monitoring tools.",
     },
   ],
   facts: [
@@ -40,6 +40,14 @@ export const about = {
 };
 
 export const skillGroups = [
+  {
+    label: "Cybersecurity & Networking",
+    items: ["Networking fundamentals", "CCNA (in progress)", "HTTP / HTTPS", "API authentication", "Access control", "Web app security concepts", "Secure backend design"],
+  },
+  {
+    label: "Tools & Platforms",
+    items: ["Git & GitHub", "Postman", "VS Code", "Linux fundamentals", "VirtualBox"],
+  },
   {
     label: "Backend Engineering",
     items: ["PHP", "Laravel 10 / 12", "RESTful API design", "MVC architecture", "Laravel Sanctum", "Auth & role-based access"],
@@ -53,16 +61,8 @@ export const skillGroups = [
     items: ["Python", "C++", "JavaScript", "HTML / CSS"],
   },
   {
-    label: "Cybersecurity Foundations",
-    items: ["Networking fundamentals", "HTTP / HTTPS", "API authentication", "Access control", "Web app security concepts", "Secure backend design"],
-  },
-  {
     label: "AI & Automation",
     items: ["Hugging Face APIs", "LLM routing", "Streamlit", "n8n"],
-  },
-  {
-    label: "Tools & Platforms",
-    items: ["Git & GitHub", "Postman", "VS Code", "Linux fundamentals", "VirtualBox"],
   },
 ];
 
@@ -94,22 +94,6 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/Sh-algammal/exam-system",
     live: "https://faculty-of-science-final-exam.free.laravel.cloud",
-    highlight: true,
-  },
-  {
-    title: "Mixture-of-Agents AI System",
-    tag: "AI / LLM",
-    context: "Collaborative project",
-    stack: ["Python", "Streamlit", "Hugging Face"],
-    description:
-      "A collaborative project exploring configurable multi-model routing and response aggregation through external AI APIs. My contributions: Hugging Face inference integration, asynchronous response handling, and work on the system architecture and Streamlit monitoring dashboard.",
-    features: [
-      "Multi-model AI routing",
-      "Async response handling",
-      "Streamlit monitoring dashboard",
-      "API-first architecture",
-    ],
-    github: "https://github.com/Sh-algammal/Mixture-of-Agents",
     highlight: true,
   },
   {
@@ -157,9 +141,31 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/Sh-algammal/To-do-list",
   },
+  {
+    title: "Mixture-of-Agents AI System",
+    tag: "AI / LLM",
+    context: "Collaborative project",
+    stack: ["Python", "Streamlit", "Hugging Face"],
+    description:
+      "A collaborative project exploring configurable multi-model routing and response aggregation through external AI APIs. My contributions: Hugging Face inference integration, asynchronous response handling, and work on the system architecture and Streamlit monitoring dashboard.",
+    features: [
+      "Multi-model AI routing",
+      "Async response handling",
+      "Streamlit monitoring dashboard",
+      "API-first architecture",
+    ],
+    github: "https://github.com/Sh-algammal/Mixture-of-Agents",
+    highlight: true,
+  },
 ];
 
 export const timeline = [
+  {
+    period: "2024 — present",
+    title: "Cybersecurity Foundations",
+    org: "Google · IBM · Cisco",
+    body: "Formal training in security fundamentals, networking, and access control — applied toward secure API and backend design.",
+  },
   {
     period: "2023 — 2027",
     title: "B.Sc. Computer Science",
@@ -174,12 +180,6 @@ export const timeline = [
     body: "Built and deployed RESTful APIs with Laravel 10/12, Sanctum authentication, and MySQL — including a production exam-schedule API for the Faculty of Science.",
   },
   {
-    period: "2024 — present",
-    title: "Cybersecurity Foundations",
-    org: "Google · IBM · Cisco",
-    body: "Formal training in security fundamentals, networking, and access control — applied toward secure API and backend design.",
-  },
-  {
     period: "2025",
     title: "AI Systems Exploration",
     org: "Collaborative · Python & Hugging Face",
@@ -188,11 +188,6 @@ export const timeline = [
 ];
 
 export const certifications = [
-  {
-    title: "PHP Mastery: Build Web Apps",
-    issuer: "Coursera",
-    href: "https://www.coursera.org/account/accomplishments/verify/A0V2ZY5F1W4B",
-  },
   {
     title: "Foundations of Cybersecurity",
     issuer: "Google · Coursera",
@@ -207,6 +202,11 @@ export const certifications = [
     title: "Introduction to Cybersecurity",
     issuer: "Cisco",
     href: "https://www.credly.com/badges/fe176a1e-02d0-4b53-bfae-602a214ca7bc/linked_in_profile",
+  },
+  {
+    title: "PHP Mastery: Build Web Apps",
+    issuer: "Coursera",
+    href: "https://www.coursera.org/account/accomplishments/verify/A0V2ZY5F1W4B",
   },
   {
     title: "Full Stack Web Development with PHP",
